@@ -35,7 +35,7 @@ function App() {
   // Elegir qué página mostrar según el estado
   let contenido;
   if (pagina == "inicio") {
-    contenido = <Home />;
+    contenido = <Home cambiarPagina={setPagina} />;
   } else if (pagina == "cartelera") {
     contenido = <CinemaListing />;
   } else if (pagina == "buscar") {
