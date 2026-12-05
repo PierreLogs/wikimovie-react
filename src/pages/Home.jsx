@@ -5,6 +5,8 @@
 //   cambiarPagina → función para ir a otra página (botón "Ver toda la cartelera")
 
 import "../styles/Home.css";
+import Card from "../components/Card.jsx";
+import Button from "../components/Button.jsx";
 
 function Home({ cambiarPagina }) {
   return (
@@ -65,31 +67,13 @@ function Home({ cambiarPagina }) {
         <div className="barra">
           <h2 className="titulo-seccion">En cartelera hoy</h2>
           {/* En React no se va a otro archivo: se cambia el estado de App */}
-          <button id="botonVerTodo" className="boton" onClick={() => cambiarPagina("cartelera")}>
-            Ver toda la cartelera
-          </button>
+          <Button id="botonVerTodo" texto="Ver toda la cartelera" alHacerClic={() => cambiarPagina("cartelera")} />
         </div>
         <div id="peliculas">
-          <div className="tarjeta-pelicula">
-            <img className="poster" src="/images/avengers-doomsday.jpg" alt="Avengers Doomsday" />
-            <p className="titulo-pelicula">Avengers Doomsday</p>
-            <p className="genero-pelicula">Acción · +14</p>
-          </div>
-          <div className="tarjeta-pelicula">
-            <img className="poster" src="/images/godzilla-minus-zero.jpg" alt="Godzilla Minus Zero" />
-            <p className="titulo-pelicula">Godzilla Minus Zero</p>
-            <p className="genero-pelicula">Animación · APT</p>
-          </div>
-          <div className="tarjeta-pelicula">
-            <img className="poster" src="/images/the-odyssey.jpg" alt="The Odyssey" />
-            <p className="titulo-pelicula">The Odyssey</p>
-            <p className="genero-pelicula">Aventura · +14</p>
-          </div>
-          <div className="tarjeta-pelicula">
-            <img className="poster" src="/images/the-hunger-games.jpg" alt="The Hunger Games" />
-            <p className="titulo-pelicula">The Hunger Games</p>
-            <p className="genero-pelicula">Ciencia ficción · +14</p>
-          </div>
+          <Card imagen="/images/avengers-doomsday.jpg" titulo="Avengers Doomsday" genero="Acción · +14" />
+          <Card imagen="/images/godzilla-minus-zero.jpg" titulo="Godzilla Minus Zero" genero="Animación · APT" />
+          <Card imagen="/images/the-odyssey.jpg" titulo="The Odyssey" genero="Aventura · +14" />
+          <Card imagen="/images/the-hunger-games.jpg" titulo="The Hunger Games" genero="Ciencia ficción · +14" />
         </div>
       </section>
     </>
