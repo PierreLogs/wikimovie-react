@@ -1,111 +1,226 @@
+/* WikiMovie · Estilos compartidos por todo el equipo (src/index.css).
+   BASE COMÚN (no cambiar sin avisar al equipo): colores, contenedor,
+   cabecera, pie, títulos y botones.
+   Los estilos de cada página van en su propio archivo de src/styles/. */
+
+/* ---------- Colores "Azul noche" ---------- */
+/* Cada color tiene un nombre. Se usa así: color: var(--texto); */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --fondo: #0f172a;
+  --superficie: #1e293b;
+  --bloque: #273449;
+  --imagen: #334155;
+  --acento: #38bdf8;
+  --linea: #334155;
+  --texto: #e2e8f0;
+  --texto-suave: #94a3b8;
+  --sobre-acento: #0f172a;
+  --error: #f87171;
+  --ok: #4ade80;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* ---------- Colores del modo claro ---------- */
+/* Cuando el div "pagina" tiene class="claro", las mismas variables toman
+   estos valores. La clase la pone App.jsx según el estado modoClaro. */
+.claro {
+  --fondo: #fafafa;
+  --superficie: #ffffff;
+  --bloque: #f0f0f2;
+  --imagen: #e4e4ea;
+  --acento: #2563eb;
+  --linea: #e0e0e6;
+  --texto: #1a1a1a;
+  --texto-suave: #6b6b73;
+  --sobre-acento: #ffffff;
+  --error: #dc2626;
+  --ok: #15803d;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* el ancho incluye borde y relleno */
+  font-family: Arial, sans-serif;
 }
 
 body {
-  margin: 0;
+  background-color: var(--fondo);
+  color: var(--texto);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
+/* Fondo de toda la ventana. Lleva la clase "claro" en modo claro */
+.pagina {
+  min-height: 100vh;
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+/* Contenedor: 1280 px como máximo y centrado */
+#contenedor {
+  max-width: 1280px;
+  min-height: 100vh;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  background-color: var(--fondo);
+}
+
+/* Bloque: márgenes laterales de 32 px, igual que el wireframe */
+.bloque {
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* ---------- Cabecera (69 px de alto) ---------- */
+#cabecera {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  align-items: center;
+  height: 69px;
+  border-bottom: 1px solid var(--linea);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+#logo {
+  font-size: 20px;
+  padding: 8px 12px;
+  border: 2px solid var(--acento);
+  color: var(--acento);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+#menu {
+  display: flex;
+  gap: 20px;
+  margin-left: 28px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* En React el menú son botones (cambian la página sin recargar).
+   Se les quita el aspecto de botón para que se vean como enlaces. */
+.enlace-menu {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+/* Enlace de la página en la que estamos */
+.enlace-menu.activo {
+  color: var(--acento);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+#botonModo {
+  margin-left: auto; /* lo empuja al extremo derecho */
+  width: 170px;
+  height: 44px;
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  background-color: var(--superficie);
+  color: var(--texto);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---------- Títulos de página ---------- */
+.titulo-pagina {
+  margin-top: 32px;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.subtitulo-pagina {
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--texto-suave);
+}
+
+.titulo-seccion {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  background-color: var(--superficie);
+  color: var(--texto);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Botón principal: fondo celeste */
+.boton.principal {
+  background-color: var(--acento);
+  color: var(--sobre-acento);
+  border: none;
+  font-weight: bold;
+}
+
+/* ---------- Pie de página (57 px de alto) ---------- */
+#pie {
+  display: flex;
+  align-items: center;
+  height: 57px;
+  margin-top: 32px;
+  padding: 0 32px;
+  border-top: 1px solid var(--linea);
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* Un enlace <a> con class="boton" se ve igual que un botón */
+a.boton {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  text-decoration: none;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---------- Responsive de la base común ---------- */
+/* Las media queries aplican solo cuando la pantalla mide eso o menos. */
+
+/* Tablet: 1000 px o menos. La cabecera pasa a dos filas. */
+@media (max-width: 1000px) {
+  #cabecera {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    row-gap: 12px;
+  }
+
+  #menu {
+    order: 3;        /* el menú pasa al final, después del botón */
+    width: 100%;     /* y ocupa una fila completa */
+    margin-left: 0;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}
+
+/* Celular: 600 px o menos. Menos margen y botones más compactos. */
+@media (max-width: 600px) {
+  .bloque,
+  #pie {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #pie {
+    height: auto;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  #botonModo {
+    width: auto;
+    height: 40px;
+    padding: 0 12px;
+  }
+
+  .titulo-pagina {
+    font-size: 28px;
+  }
 }
