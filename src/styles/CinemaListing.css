@@ -1,0 +1,125 @@
+/* CinemaListing.css · Estilos de la página Cartelera (bloque B01).
+   Los colores salen de las variables de index.css, así cambian con el modo claro.
+   Medidas tomadas del wireframe de 1280 px. */
+
+/* ---------- Panel: caja con borde y fondo ---------- */
+/* Lo usan los filtros y la calculadora de edad */
+.panel {
+  padding: 20px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background-color: var(--superficie);
+}
+
+/* ---------- Filtros ---------- */
+#filtrosCartelera {
+  margin-top: 28px;
+}
+
+/* Fila con los cuatro filtros */
+.filtros {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.campo-filtro {
+  flex: 1; /* los cuatro se reparten el ancho por igual */
+}
+
+.campo-filtro label,
+.etiqueta-campo {
+  display: block;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* Campo de texto, lista desplegable o fecha */
+.campo {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background-color: var(--bloque);
+  color: var(--texto);
+  font-size: 15px;
+}
+
+.contador-filtro {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Dos columnas: películas y calculadora ---------- */
+#cartelera-layout {
+  display: flex;
+  gap: 28px;
+  margin-top: 28px;
+  align-items: flex-start; /* la calculadora no se estira hasta abajo */
+}
+
+/* Columna izquierda: ocupa lo que deja la calculadora (868 px) */
+#area-peliculas {
+  flex: 1;
+}
+
+#area-peliculas #peliculas {
+  margin-top: 0;
+}
+
+/* En Cartelera la tarjeta lleva borde y fondo.
+   3 tarjetas por fila: quito los 2 espacios de 20 px y divido entre 3.
+   A 1280 px da 276 px por tarjeta. */
+#area-peliculas .tarjeta-pelicula {
+  width: calc((100% - 40px) / 3);
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background-color: var(--superficie);
+}
+
+#area-peliculas .poster {
+  height: 200px;
+}
+
+/* Botones de horario */
+.horarios {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.boton.pequeno {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* ---------- Calculadora de edad (columna derecha, 320 px) ---------- */
+#panel-edad {
+  width: 320px;
+}
+
+#panel-edad .etiqueta-campo {
+  margin-top: 14px;
+}
+
+#botonCalcular {
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* Caja punteada con el resultado */
+.resultado-edad {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed var(--texto-suave);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
