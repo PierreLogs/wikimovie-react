@@ -123,3 +123,47 @@
   line-height: 20px;
 }
 
+
+/* ===== Responsive de Cartelera ===== */
+/* Va al final del archivo, igual que en Inicio. */
+
+/* ---------- Tablet: pantallas de 1000 px o menos ---------- */
+@media (max-width: 1000px) {
+
+  /* Filtros en 2 filas de 2 */
+  .filtros {
+    flex-wrap: wrap;
+  }
+
+  .campo-filtro {
+    flex: 1 1 40%;
+  }
+
+  /* La calculadora baja debajo de las películas */
+  #cartelera-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #panel-edad {
+    width: 100%;
+  }
+}
+
+/* ---------- Celular: pantallas de 600 px o menos ---------- */
+@media (max-width: 600px) {
+
+  /* Filtros: uno debajo del otro */
+  .filtros {
+    flex-direction: column;
+  }
+
+  /* 1 película por fila */
+  #area-peliculas .tarjeta-pelicula {
+    width: 100%;
+  }
+
+  #area-peliculas .poster {
+    height: 220px;
+  }
+}

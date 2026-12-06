@@ -172,3 +172,66 @@
   font-size: 14px;
   color: var(--texto-suave);
 }
+
+/* ===== Responsive de Inicio ===== */
+/* Va al final del archivo: si una regla choca con otra de arriba
+   y pesan lo mismo, gana la que está más abajo. */
+
+/* ---------- Tablet: pantallas de 1000 px o menos ---------- */
+@media (max-width: 1000px) {
+
+  /* Reloj arriba, cuenta regresiva abajo */
+  #zonaTarjetas {
+    flex-direction: column;
+    align-items: stretch; /* cada tarjeta ocupa todo el ancho */
+  }
+
+  /* La altura deja de ser fija: la tarjeta crece según su contenido */
+  #tarjetaReloj,
+  #tarjetaCuenta {
+    height: auto;
+  }
+
+  /* 2 películas por fila */
+  .tarjeta-pelicula {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+/* ---------- Celular: pantallas de 600 px o menos ---------- */
+@media (max-width: 600px) {
+
+  /* Carrusel: la imagen arriba y los dos botones debajo */
+  #visor {
+    flex-wrap: wrap;
+  }
+
+  #imagenCarrusel {
+    order: -1;        /* la imagen pasa primero */
+    flex: 1 1 100%;   /* y ocupa la fila completa */
+    height: 200px;
+  }
+
+  #botonAnterior,
+  #botonSiguiente {
+    flex: 1;
+  }
+
+  /* Reloj y cuenta regresiva con letra más chica */
+  .hora {
+    font-size: 44px;
+  }
+
+  .contador {
+    gap: 8px;
+  }
+
+  .numero {
+    height: 54px;
+    font-size: 26px;
+  }
+
+  .poster {
+    height: 200px;
+  }
+}
