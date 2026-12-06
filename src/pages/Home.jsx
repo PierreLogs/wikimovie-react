@@ -1,17 +1,61 @@
 // Home.jsx · Página Inicio (bloque B01).
-// Por ahora es la maqueta: el carrusel, el reloj y la cuenta regresiva
-// se activan en los siguientes PR.
+// El carrusel ya funciona con useState.
+// El reloj y la cuenta regresiva se activan en los siguientes PR.
 // El botón "Ver toda la cartelera" usa useNavigate (React Router)
 // para ir a la dirección /cartelera.
 
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Home.css";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
 
+// Imágenes del carrusel, en el orden en que se muestran.
+// Están en public/images, por eso la ruta empieza con /images.
+const imagenes = [
+  "/images/carrusel-godzilla-minus-zero.jpg",
+  "/images/carrusel-the-odyssey.jpg",
+  "/images/carrusel-other-mommy.jpg",
+  "/images/carrusel-the-rings-of-power.jpg",
+];
+
 function Home() {
   // navegar("/cartelera") cambia de página, igual que hacer clic en el menú
   const navegar = useNavigate();
+
+  // ----- Carrusel -----
+  // Posición de la imagen que se ve ahora. Los arreglos empiezan en 0.
+  // En vanilla era una variable; aquí es un estado: al cambiarlo,
+  // React vuelve a dibujar la imagen y los puntos solo.
+  const [indice, setIndice] = useState(0);
+
+  // Botón "Siguiente": avanza una posición
+  function siguiente() {
+    let nuevo = indice + 1;
+    // Si se pasó de la última imagen, vuelve a la primera
+    if (nuevo == imagenes.length) {
+      nuevo = 0;
+    }
+    setIndice(nuevo);
+  }
+
+  // Botón "Anterior": retrocede una posición
+  function anterior() {
+    let nuevo = indice - 1;
+    // Si retrocedió antes de la primera, salta a la última
+    if (nuevo < 0) {
+      nuevo = imagenes.length - 1;
+    }
+    setIndice(nuevo);
+  }
+
+  // Clase de cada punto: "activo" si es el de la imagen que se ve
+  function clasePunto(posicion) {
+    if (posicion == indice) {
+      return "punto activo";
+    }
+    return "punto";
+  }
 
   return (
     <>
@@ -19,16 +63,17 @@ function Home() {
       <section id="carrusel">
         <h2 className="titulo-seccion">Estrenos destacados</h2>
         <div id="visor">
-          <button id="botonAnterior" className="boton">‹ Anterior</button>
-          <img id="imagenCarrusel" src="/images/carrusel-godzilla-minus-zero.jpg" alt="Estreno destacado" />
-          <button id="botonSiguiente" className="boton">Siguiente ›</button>
+          <button id="botonAnterior" className="boton" onClick={anterior}>‹ Anterior</button>
+          {/* Ya no hace falta mostrarImagen(): el src se lee del estado */}
+          <img id="imagenCarrusel" src={imagenes[indice]} alt="Estreno destacado" />
+          <button id="botonSiguiente" className="boton" onClick={siguiente}>Siguiente ›</button>
         </div>
         {/* Un punto por cada imagen; el activo marca la que se ve */}
         <div id="puntos">
-          <span className="punto activo"></span>
-          <span className="punto"></span>
-          <span className="punto"></span>
-          <span className="punto"></span>
+          <span className={clasePunto(0)}></span>
+          <span className={clasePunto(1)}></span>
+          <span className={clasePunto(2)}></span>
+          <span className={clasePunto(3)}></span>
         </div>
       </section>
 
