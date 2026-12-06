@@ -94,9 +94,7 @@ body {
 /* En React el menú son botones (cambian la página sin recargar).
    Se les quita el aspecto de botón para que se vean como enlaces. */
 .enlace-menu {
-  border: none;
-  background: none;
-  padding: 0;
+  text-decoration: none; /* el menú ahora son enlaces <a>: sin subrayado */
   font-size: 14px;
   color: var(--texto-suave);
   cursor: pointer;

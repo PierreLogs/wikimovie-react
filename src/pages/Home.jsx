@@ -1,14 +1,18 @@
 // Home.jsx · Página Inicio (bloque B01).
 // Por ahora es la maqueta: el carrusel, el reloj y la cuenta regresiva
 // se activan en los siguientes PR.
-// Recibe de App.jsx (props):
-//   cambiarPagina → función para ir a otra página (botón "Ver toda la cartelera")
+// El botón "Ver toda la cartelera" usa useNavigate (React Router)
+// para ir a la dirección /cartelera.
 
+import { useNavigate } from "react-router-dom";
 import "../styles/Home.css";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
 
-function Home({ cambiarPagina }) {
+function Home() {
+  // navegar("/cartelera") cambia de página, igual que hacer clic en el menú
+  const navegar = useNavigate();
+
   return (
     <>
       {/* 1. Carrusel de estrenos */}
@@ -66,8 +70,8 @@ function Home({ cambiarPagina }) {
       <section id="carteleraHoy">
         <div className="barra">
           <h2 className="titulo-seccion">En cartelera hoy</h2>
-          {/* En React no se va a otro archivo: se cambia el estado de App */}
-          <Button id="botonVerTodo" texto="Ver toda la cartelera" alHacerClic={() => cambiarPagina("cartelera")} />
+          {/* No se va a otro archivo: React Router cambia la dirección */}
+          <Button id="botonVerTodo" texto="Ver toda la cartelera" alHacerClic={() => navegar("/cartelera")} />
         </div>
         <div id="peliculas">
           <Card imagen="/images/avengers-doomsday.jpg" titulo="Avengers Doomsday" genero="Acción · +14" />
