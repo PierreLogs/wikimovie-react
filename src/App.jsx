@@ -2,6 +2,8 @@
 // Arma la página: cabecera, el contenido de la página elegida y el pie.
 
 import { useState } from "react";
+// React Router: cada dirección (/cartelera, /contacto...) muestra su página
+import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -13,10 +15,6 @@ import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 
 function App() {
-  // Página que se ve ahora. Empieza en Inicio.
-  // Es una sola página (SPA): cambiar de página es cambiar este estado.
-  const [pagina, setPagina] = useState("inicio");
-
   // Modo claro u oscuro. Al abrir la página se lee lo que guardó
   // localStorage la última vez; si nunca se guardó, empieza en oscuro.
   const [modoClaro, setModoClaro] = useState(localStorage.getItem("modo") == "claro");
@@ -32,37 +30,27 @@ function App() {
     }
   }
 
-  // Elegir qué página mostrar según el estado
-  let contenido;
-  if (pagina == "inicio") {
-    contenido = <Home cambiarPagina={setPagina} />;
-  } else if (pagina == "cartelera") {
-    contenido = <CinemaListing />;
-  } else if (pagina == "buscar") {
-    contenido = <Search />;
-  } else if (pagina == "milista") {
-    contenido = <MyList />;
-  } else if (pagina == "entradas") {
-    contenido = <Tickets />;
-  } else if (pagina == "acerca") {
-    contenido = <About />;
-  } else {
-    contenido = <Contact />;
-  }
-
   return (
-    // La clase "claro" cambia los colores de toda la página (ver index.css)
+    // La clase "claro" va en este div: cambia las variables de color de todo
     <div className={modoClaro ? "pagina claro" : "pagina"}>
       <div id="contenedor">
-        <Header
-          pagina={pagina}
-          cambiarPagina={setPagina}
-          modoClaro={modoClaro}
-          cambiarModo={cambiarModo}
-        />
+        <Header modoClaro={modoClaro} cambiarModo={cambiarModo} />
+
+        {/* Routes elige qué página mostrar según la dirección del navegador */}
         <main id="contenido" className="bloque">
-          {contenido}
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/cartelera" element={<CinemaListing />} />
+            <Route path="/buscar" element={<Search />} />
+            <Route path="/mi-lista" element={<MyList />} />
+            <Route path="/entradas" element={<Tickets />} />
+            <Route path="/acerca" element={<About />} />
+            <Route path="/contacto" element={<Contact />} />
+            {/* Cualquier otra dirección */}
+            <Route path="*" element={<h2 className="titulo-pagina">Página no encontrada</h2>} />
+          </Routes>
         </main>
+
         <Footer />
       </div>
     </div>

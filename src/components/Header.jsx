@@ -1,14 +1,18 @@
 // Header.jsx · Cabecera común: logo, menú y botón de modo oscuro / claro.
 // Recibe de App.jsx (props):
-//   pagina        → la página que se ve ahora, para marcar su enlace
-//   cambiarPagina → función que cambia la página
-//   modoClaro     → true o false, para el texto del botón
-//   cambiarModo   → función del botón de modo
+//   modoClaro   → true o false, para el texto del botón
+//   cambiarModo → función del botón de modo
+// El menú usa React Router: Link cambia la dirección sin recargar la página.
 
-function Header({ pagina, cambiarPagina, modoClaro, cambiarModo }) {
+import { Link, useLocation } from "react-router-dom";
+
+function Header({ modoClaro, cambiarModo }) {
+  // useLocation dice en qué dirección estamos, por ejemplo "/cartelera"
+  const ubicacion = useLocation();
+
   // Devuelve la clase del enlace: "activo" si es la página actual
-  function claseEnlace(nombre) {
-    if (pagina == nombre) {
+  function claseEnlace(ruta) {
+    if (ubicacion.pathname == ruta) {
       return "enlace-menu activo";
     }
     return "enlace-menu";
@@ -18,13 +22,13 @@ function Header({ pagina, cambiarPagina, modoClaro, cambiarModo }) {
     <header id="cabecera" className="bloque">
       <h1 id="logo">WikiMovie</h1>
       <nav id="menu">
-        <button className={claseEnlace("inicio")} onClick={() => cambiarPagina("inicio")}>Inicio</button>
-        <button className={claseEnlace("cartelera")} onClick={() => cambiarPagina("cartelera")}>Cartelera</button>
-        <button className={claseEnlace("buscar")} onClick={() => cambiarPagina("buscar")}>Buscar películas</button>
-        <button className={claseEnlace("milista")} onClick={() => cambiarPagina("milista")}>Mi lista</button>
-        <button className={claseEnlace("entradas")} onClick={() => cambiarPagina("entradas")}>Entradas y confitería</button>
-        <button className={claseEnlace("acerca")} onClick={() => cambiarPagina("acerca")}>Acerca de</button>
-        <button className={claseEnlace("contacto")} onClick={() => cambiarPagina("contacto")}>Contacto</button>
+        <Link className={claseEnlace("/")} to="/">Inicio</Link>
+        <Link className={claseEnlace("/cartelera")} to="/cartelera">Cartelera</Link>
+        <Link className={claseEnlace("/buscar")} to="/buscar">Buscar películas</Link>
+        <Link className={claseEnlace("/mi-lista")} to="/mi-lista">Mi lista</Link>
+        <Link className={claseEnlace("/entradas")} to="/entradas">Entradas y confitería</Link>
+        <Link className={claseEnlace("/acerca")} to="/acerca">Acerca de</Link>
+        <Link className={claseEnlace("/contacto")} to="/contacto">Contacto</Link>
       </nav>
       <button id="botonModo" onClick={cambiarModo}>
         {modoClaro ? "Modo oscuro" : "Modo oscuro / claro"}
