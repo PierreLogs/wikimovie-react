@@ -1,6 +1,6 @@
 // CinemaListing.jsx · Página Cartelera (bloque B01).
-// La calculadora de edad ya funciona con useState.
-// Los filtros se activan en el siguiente PR; por ahora las 6 tarjetas son fijas.
+// La calculadora de edad y los filtros funcionan con useState.
+// La grilla se arma desde src/data/peliculas.js con filter y map.
 import { useState } from "react";
 import "../styles/CinemaListing.css";
 import peliculas from "../data/peliculas.js";
@@ -43,7 +43,49 @@ function edadMinima(clasificacion) {
   }
 }
 
+// ===== Filtros =====
+// Como en el wireframe, la grilla muestra como máximo 6 películas
+const maximoTarjetas = 6;
+
+// Revisa si una película cumple los cuatro filtros a la vez.
+// Se copia tal cual de vanilla: devuelve true (sí cumple) o false (no cumple).
+function cumpleFiltros(pelicula, titulo, genero, clasificacion, formato) {
+  // Título: buscamos el texto dentro del nombre, sin importar mayúsculas
+  if (titulo != "" && pelicula.titulo.toLowerCase().indexOf(titulo.toLowerCase()) == -1) {
+    return false;
+  }
+  // Cada lista tiene una opción "Todos" o "Todas" que deja pasar todo
+  if (genero != "Todos" && pelicula.genero != genero) {
+    return false;
+  }
+  if (clasificacion != "Todas" && pelicula.clasificacion != clasificacion) {
+    return false;
+  }
+  if (formato != "Todos" && pelicula.formato != formato) {
+    return false;
+  }
+  return true;
+}
+
 function CinemaListing() {
+  // ----- Filtros -----
+  // Lo que eligió el usuario en cada filtro. Empiezan sin filtrar.
+  const [titulo, setTitulo] = useState("");
+  const [genero, setGenero] = useState("Todos");
+  const [clasificacion, setClasificacion] = useState("Todas");
+  const [formato, setFormato] = useState("Todos");
+
+  // filter se queda solo con las películas que cumplen los cuatro filtros.
+  // En vanilla era el for con el if; aquí se recalcula solo cada vez
+  // que cambia un filtro, porque cambia un estado.
+  const filtradas = peliculas.filter((pelicula) =>
+    cumpleFiltros(pelicula, titulo.trim(), genero, clasificacion, formato)
+  );
+
+  // slice(0, 6) toma como máximo las 6 primeras
+  const visibles = filtradas.slice(0, maximoTarjetas);
+
+  // ----- Calculadora de edad -----
   // Lo que escribe y elige el usuario se guarda en estados.
   // En vanilla se leía con getElementById al presionar el botón.
   const [fecha, setFecha] = useState("");
@@ -89,11 +131,11 @@ function CinemaListing() {
           <div className="campo-filtro">
             {/* En JSX "for" se escribe htmlFor */}
             <label htmlFor="filtroTitulo">Título</label>
-            <input id="filtroTitulo" className="campo" type="text" placeholder="Buscar por título" />
+            <input id="filtroTitulo" className="campo" type="text" placeholder="Buscar por título" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
           </div>
           <div className="campo-filtro">
             <label htmlFor="filtroGenero">Género</label>
-            <select id="filtroGenero" className="campo">
+            <select id="filtroGenero" className="campo" value={genero} onChange={(e) => setGenero(e.target.value)}>
               <option>Todos</option>
               <option>Acción</option>
               <option>Animación</option>
@@ -107,7 +149,7 @@ function CinemaListing() {
           </div>
           <div className="campo-filtro">
             <label htmlFor="filtroClasificacion">Clasificación</label>
-            <select id="filtroClasificacion" className="campo">
+            <select id="filtroClasificacion" className="campo" value={clasificacion} onChange={(e) => setClasificacion(e.target.value)}>
               <option>Todas</option>
               <option>APT</option>
               <option>+14</option>
@@ -116,64 +158,42 @@ function CinemaListing() {
           </div>
           <div className="campo-filtro">
             <label htmlFor="filtroFormato">Formato</label>
-            <select id="filtroFormato" className="campo">
+            <select id="filtroFormato" className="campo" value={formato} onChange={(e) => setFormato(e.target.value)}>
               <option>Todos</option>
               <option>2D</option>
               <option>3D</option>
             </select>
           </div>
         </div>
-        <p id="contador" className="contador-filtro">Mostrando 6 de 10 películas</p>
+        <p id="contador" className="contador-filtro">Mostrando {visibles.length} de {peliculas.length} películas</p>
       </section>
 
       {/* 2. Grilla de películas (izquierda) y calculadora de edad (derecha) */}
       <div id="cartelera-layout">
         <section id="area-peliculas">
-          <div id="peliculas">
-            {/* Lo que va entre <Card> y </Card> son los horarios */}
-            <Card imagen="/images/avengers-doomsday.jpg" titulo="Avengers Doomsday" genero="Acción · +14 · 2D">
-              <div className="horarios">
-                <Button texto="15:30" clase="pequeno" />
-                <Button texto="18:00" clase="pequeno" />
-                <Button texto="20:45" clase="pequeno" />
-              </div>
-            </Card>
-            <Card imagen="/images/godzilla-minus-zero.jpg" titulo="Godzilla Minus Zero" genero="Animación · APT · 3D">
-              <div className="horarios">
-                <Button texto="15:30" clase="pequeno" />
-                <Button texto="18:00" clase="pequeno" />
-                <Button texto="20:45" clase="pequeno" />
-              </div>
-            </Card>
-            <Card imagen="/images/the-odyssey.jpg" titulo="The Odyssey" genero="Aventura · +14 · 2D">
-              <div className="horarios">
-                <Button texto="15:30" clase="pequeno" />
-                <Button texto="18:00" clase="pequeno" />
-                <Button texto="20:45" clase="pequeno" />
-              </div>
-            </Card>
-            <Card imagen="/images/the-hunger-games.jpg" titulo="The Hunger Games" genero="Ciencia ficción · +14 · 3D">
-              <div className="horarios">
-                <Button texto="15:30" clase="pequeno" />
-                <Button texto="18:00" clase="pequeno" />
-                <Button texto="20:45" clase="pequeno" />
-              </div>
-            </Card>
-            <Card imagen="/images/spider-man.jpg" titulo="Spider-Man" genero="Acción · +14 · 2D">
-              <div className="horarios">
-                <Button texto="15:30" clase="pequeno" />
-                <Button texto="18:00" clase="pequeno" />
-                <Button texto="20:45" clase="pequeno" />
-              </div>
-            </Card>
-            <Card imagen="/images/resident-evil.jpg" titulo="Resident Evil" genero="Terror · +18 · 3D">
-              <div className="horarios">
-                <Button texto="15:30" clase="pequeno" />
-                <Button texto="18:00" clase="pequeno" />
-                <Button texto="20:45" clase="pequeno" />
-              </div>
-            </Card>
-          </div>
+          {/* Si ninguna película cumple, mostramos un aviso en lugar de la grilla vacía */}
+          {visibles.length == 0 ? (
+            <p className="contador-filtro">No hay películas con esos filtros. Prueba con otra combinación.</p>
+          ) : (
+            <div id="peliculas">
+              {/* map convierte cada película en su tarjeta. key le dice a React
+                  cuál tarjeta es cuál; usamos el título porque no se repite. */}
+              {visibles.map((pelicula) => (
+                <Card
+                  key={pelicula.titulo}
+                  imagen={pelicula.imagen}
+                  titulo={pelicula.titulo}
+                  genero={pelicula.genero + " · " + pelicula.clasificacion + " · " + pelicula.formato}
+                >
+                  <div className="horarios">
+                    <Button texto="15:30" clase="pequeno" />
+                    <Button texto="18:00" clase="pequeno" />
+                    <Button texto="20:45" clase="pequeno" />
+                  </div>
+                </Card>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Calculadora de edad */}
