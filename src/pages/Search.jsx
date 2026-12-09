@@ -2,12 +2,13 @@
 // Aplicación avanzada: buscador de películas con la API de OMDb.
 // 1. El usuario escribe un título y presiona Buscar (o Enter).
 // 2. Pedimos a OMDb la lista de películas con fetch y la mostramos en tarjetas.
-// 3. «Ver ficha» y «Agregar a Mi lista» se conectan en los siguientes PR.
-import { useState } from "react";
+// 3. Con «Ver ficha» pedimos los datos completos de esa película.
+// 4. «Agregar a Mi lista» se conecta en el siguiente PR.
+import { useState, useEffect } from "react";
 import "../styles/Search.css";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
-import { urlBusqueda } from "../data/api.js";
+import { urlBusqueda, urlFicha } from "../data/api.js";
 
 // Máximo de resultados que mostramos (2 filas de 4)
 const maximoResultados = 8;
@@ -20,10 +21,19 @@ function poster(direccion) {
   return direccion;
 }
 
+// OMDb también manda "N/A" cuando le falta un dato (duración, calificación…)
+function dato(valor) {
+  if (valor == "N/A") {
+    return "Sin dato";
+  }
+  return valor;
+}
+
 function Search() {
   const [titulo, setTitulo] = useState("");         // lo que escribe el usuario
   const [estado, setEstado] = useState("Escribe un título y presiona Buscar.");
   const [resultados, setResultados] = useState([]); // películas encontradas
+  const [ficha, setFicha] = useState(null);         // película elegida (null = ninguna)
 
   // Buscar películas en OMDb.
   // async/await: esperamos la respuesta de internet sin congelar la página.
@@ -36,6 +46,7 @@ function Search() {
 
     setEstado("Buscando…");
     setResultados([]);
+    setFicha(null);
 
     // try/catch: si no hay internet, fetch falla y caemos en catch
     try {
@@ -61,6 +72,24 @@ function Search() {
       buscar();
     }
   }
+
+  // Pedir la ficha completa de una película por su código de IMDb
+  async function verFicha(codigo) {
+    try {
+      const respuesta = await fetch(urlFicha(codigo));
+      const datos = await respuesta.json();
+      setFicha(datos);
+    } catch {
+      setEstado("No se pudo cargar la ficha. Revisa tu internet.");
+    }
+  }
+
+  // Cuando cambia la ficha, bajamos la pantalla hasta ella
+  useEffect(() => {
+    if (ficha != null) {
+      document.getElementById("ficha").scrollIntoView({ behavior: "smooth" });
+    }
+  }, [ficha]);
 
   return (
     <>
@@ -100,30 +129,32 @@ function Search() {
                 titulo={pelicula.Title}
                 genero={pelicula.Year}
               >
-                <Button texto="Ver ficha" clase="pequeno" />
+                <Button texto="Ver ficha" clase="pequeno" alHacerClic={() => verFicha(pelicula.imdbID)} />
               </Card>
             ))}
           </div>
         </section>
       ) : null}
 
-      {/* 3. Ficha de la película elegida */}
-      <section id="ficha" className="panel">
-        <h3 className="subtitulo-tarjeta">Ficha de la película</h3>
-        <div className="ficha-contenido">
-          <img className="ficha-poster" src="/images/the-odyssey.jpg" alt="The Odyssey" />
-          <div className="ficha-datos">
-            <p className="ficha-titulo">The Odyssey</p>
-            <p className="dato"><b>Año</b><span>2026</span></p>
-            <p className="dato"><b>Género</b><span>dato de la API</span></p>
-            <p className="dato"><b>Director</b><span>dato de la API</span></p>
-            <p className="dato"><b>Duración</b><span>dato de la API</span></p>
-            <p className="dato"><b>Calificación</b><span>dato de la API</span></p>
-            <p className="dato"><b>Sinopsis</b><span>Texto de la sinopsis que devuelve la API.</span></p>
-            <Button id="botonAgregarLista" texto="Agregar a Mi lista" clase="principal" />
+      {/* 3. Ficha: solo se muestra cuando eligieron una película */}
+      {ficha != null ? (
+        <section id="ficha" className="panel">
+          <h3 className="subtitulo-tarjeta">Ficha de la película</h3>
+          <div className="ficha-contenido">
+            <img className="ficha-poster" src={poster(ficha.Poster)} alt={ficha.Title} />
+            <div className="ficha-datos">
+              <p className="ficha-titulo">{ficha.Title}</p>
+              <p className="dato"><b>Año</b><span>{dato(ficha.Year)}</span></p>
+              <p className="dato"><b>Género</b><span>{dato(ficha.Genre)}</span></p>
+              <p className="dato"><b>Director</b><span>{dato(ficha.Director)}</span></p>
+              <p className="dato"><b>Duración</b><span>{dato(ficha.Runtime)}</span></p>
+              <p className="dato"><b>Calificación</b><span>{ficha.imdbRating == "N/A" ? "Sin calificación" : ficha.imdbRating + " / 10 en IMDb"}</span></p>
+              <p className="dato"><b>Sinopsis</b><span>{dato(ficha.Plot)}</span></p>
+              <Button id="botonAgregarLista" texto="Agregar a Mi lista" clase="principal" />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </>
   );
 }
