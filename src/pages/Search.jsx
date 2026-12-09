@@ -22,6 +22,13 @@ function poster(direccion) {
   return direccion;
 }
 
+// Si el póster tiene dirección pero la imagen ya no existe, también usamos la nuestra
+function ponerSinPoster(e) {
+  if (e.target.src.indexOf("sin-poster.svg") == -1) {
+    e.target.src = "/images/sin-poster.svg";
+  }
+}
+
 // OMDb también manda "N/A" cuando le falta un dato (duración, calificación…)
 function dato(valor) {
   if (valor == "N/A") {
@@ -62,7 +69,12 @@ function Search() {
       }
 
       setResultados(datos.Search.slice(0, maximoResultados));
-      setEstado("Se encontraron " + datos.totalResults + " películas. Te mostramos las primeras.");
+      // Si hay más de 8, avisamos que solo mostramos las primeras
+      if (datos.totalResults > maximoResultados) {
+        setEstado("Se encontraron " + datos.totalResults + " películas. Te mostramos las primeras " + maximoResultados + ".");
+      } else {
+        setEstado("Se encontraron " + datos.totalResults + " películas.");
+      }
     } catch {
       setEstado("No se pudo conectar con OMDb. Revisa tu internet.");
     }
@@ -156,7 +168,7 @@ function Search() {
         <section id="ficha" className="panel">
           <h3 className="subtitulo-tarjeta">Ficha de la película</h3>
           <div className="ficha-contenido">
-            <img className="ficha-poster" src={poster(ficha.Poster)} alt={ficha.Title} />
+            <img className="ficha-poster" src={poster(ficha.Poster)} alt={ficha.Title} onError={ponerSinPoster} />
             <div className="ficha-datos">
               <p className="ficha-titulo">{ficha.Title}</p>
               <p className="dato"><b>Año</b><span>{dato(ficha.Year)}</span></p>
