@@ -3,12 +3,13 @@
 // 1. El usuario escribe un título y presiona Buscar (o Enter).
 // 2. Pedimos a OMDb la lista de películas con fetch y la mostramos en tarjetas.
 // 3. Con «Ver ficha» pedimos los datos completos de esa película.
-// 4. «Agregar a Mi lista» se conecta en el siguiente PR.
+// 4. Con «Agregar a Mi lista» la guardamos en la lista de la otra página.
 import { useState, useEffect } from "react";
 import "../styles/Search.css";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
 import { urlBusqueda, urlFicha } from "../data/api.js";
+import { leerLista, guardarLista, yaEstaEnLista } from "../data/miLista.js";
 
 // Máximo de resultados que mostramos (2 filas de 4)
 const maximoResultados = 8;
@@ -34,6 +35,7 @@ function Search() {
   const [estado, setEstado] = useState("Escribe un título y presiona Buscar.");
   const [resultados, setResultados] = useState([]); // películas encontradas
   const [ficha, setFicha] = useState(null);         // película elegida (null = ninguna)
+  const [aviso, setAviso] = useState("");           // mensaje del botón Agregar
 
   // Buscar películas en OMDb.
   // async/await: esperamos la respuesta de internet sin congelar la página.
@@ -75,6 +77,7 @@ function Search() {
 
   // Pedir la ficha completa de una película por su código de IMDb
   async function verFicha(codigo) {
+    setAviso("");
     try {
       const respuesta = await fetch(urlFicha(codigo));
       const datos = await respuesta.json();
@@ -90,6 +93,18 @@ function Search() {
       document.getElementById("ficha").scrollIntoView({ behavior: "smooth" });
     }
   }, [ficha]);
+
+  // Guardar la película de la ficha en Mi lista (sin repetir)
+  function agregarALista() {
+    const lista = leerLista();
+    if (yaEstaEnLista(lista, ficha.Title)) {
+      setAviso("«" + ficha.Title + "» ya está en Mi lista.");
+      return;
+    }
+    lista.push({ titulo: ficha.Title, vista: false });
+    guardarLista(lista);
+    setAviso("«" + ficha.Title + "» se agregó a Mi lista.");
+  }
 
   return (
     <>
@@ -150,7 +165,8 @@ function Search() {
               <p className="dato"><b>Duración</b><span>{dato(ficha.Runtime)}</span></p>
               <p className="dato"><b>Calificación</b><span>{ficha.imdbRating == "N/A" ? "Sin calificación" : ficha.imdbRating + " / 10 en IMDb"}</span></p>
               <p className="dato"><b>Sinopsis</b><span>{dato(ficha.Plot)}</span></p>
-              <Button id="botonAgregarLista" texto="Agregar a Mi lista" clase="principal" />
+              <Button id="botonAgregarLista" texto="Agregar a Mi lista" clase="principal" alHacerClic={agregarALista} />
+              <p className="aviso-lista">{aviso}</p>
             </div>
           </div>
         </section>
