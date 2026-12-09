@@ -63,6 +63,21 @@
   color: var(--texto-suave);
 }
 
+.aviso-agregar {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.lista-vacia {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px dashed var(--linea);
+  border-radius: 8px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
 /* ---------- Responsive ---------- */
 /* Celular: campo y botón uno debajo del otro */
 @media (max-width: 600px) {
