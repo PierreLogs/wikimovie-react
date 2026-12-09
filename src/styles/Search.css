@@ -95,3 +95,33 @@
 #botonAgregarLista {
   margin-top: 10px;
 }
+
+/* ---------- Responsive ---------- */
+/* Tablet: 2 tarjetas por fila */
+@media (max-width: 1000px) {
+  #grillaResultados .tarjeta-pelicula {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+/* Celular: campo y botón uno debajo del otro, 1 tarjeta por fila,
+   y en la ficha el póster arriba y los datos abajo */
+@media (max-width: 600px) {
+  .fila-buscar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #grillaResultados .tarjeta-pelicula {
+    width: 100%;
+  }
+
+  .ficha-contenido {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dato b {
+    width: 90px;
+  }
+}
