@@ -1,4 +1,4 @@
-function Cart({carrito, total, adicionarProducto, disminuirProducto, eliminarProducto}) {
+function Cart({carrito, total, adicionarProducto, disminuirProducto, eliminarProducto, vaciarCarrito, comprar}) {
 
 
     return (
@@ -26,6 +26,15 @@ function Cart({carrito, total, adicionarProducto, disminuirProducto, eliminarPro
                 <strong>Total de la compra:</strong> {" "}
                 S/ {total.toFixed(2)}
             </p>
+            <button
+                onClick={vaciarCarrito}
+                disabled={carrito.length === 0}
+            >
+                Vaciar carrito
+            </button>
+            <button onClick={comprar}>
+                Comprar
+            </button>
         </section>
     );
 }

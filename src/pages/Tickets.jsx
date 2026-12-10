@@ -1,6 +1,7 @@
 import productos from "../data/productos.js";
 import Cart from "../components/Cart.jsx";
 import {useState, useEffect} from "react";
+import Swal from "sweetalert2";
 
 function Tickets() {
     const [carrito, setCarrito] = useState(() => {
@@ -84,6 +85,40 @@ function Tickets() {
         )
     }
 
+    function vaciarCarrito(){
+        setCarrito([]);
+    }
+
+    async function comprar(){
+        if(carrito.length === 0) {
+            await Swal.fire({
+                icon: 'info',
+                title: "Carrito vacío",
+                text: "No hay productos en el carrito."
+            });
+            return;
+        }
+
+        const resultado = await Swal.fire({
+            icon: "question",
+            title: "¿Confirmar compra?",
+            text: `El total de tu compra es S/ ${total.toFixed(2)}`,
+            showCancelButton: true,
+            confirmButtonText: "Sí, comprar",
+            cancelButtonText: "Cancelar"
+        });
+
+        if (resultado.isConfirmed){
+            setCarrito([]);
+
+            await Swal.fire({
+                icon: "success",
+                title: "¡Compra exitosa!",
+                text: "Gracias por tu preferencia."
+            })
+        }
+    }
+
     const total = carrito.reduce(
         (acumulado, item) => acumulado + (item.precio * item.cantidad), 0
     );
@@ -111,6 +146,8 @@ function Tickets() {
             adicionarProducto={adicionarProducto}
             disminuirProducto={disminuirProducto}
             eliminarProducto={eliminarProducto}
+            vaciarCarrito={vaciarCarrito}
+            comprar={comprar}
         />
     </>
   );
