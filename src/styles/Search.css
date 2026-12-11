@@ -96,6 +96,12 @@
   margin-top: 10px;
 }
 
+.aviso-lista {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ok);
+}
+
 /* ---------- Responsive ---------- */
 /* Tablet: 2 tarjetas por fila */
 @media (max-width: 1000px) {
