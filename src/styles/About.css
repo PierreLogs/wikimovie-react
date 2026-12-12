@@ -161,6 +161,11 @@
     line-height: 1.5;
 }
 
+.creditos > p > a{
+    text-decoration: none;
+    color: var(--texto);
+}
+
 /* Sugerencias */
 
 .sugerencias {
@@ -208,4 +213,31 @@
     .equipo__cards {
         flex-direction: column;
     }
+}
+
+.equipo__github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--texto);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.equipo__github svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.equipo__github:hover {
+    color: var(--acento);
+    transform: scale(1.15);
+}
+
+.equipo__github:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 3px;
+    border-radius: 4px;
 }
