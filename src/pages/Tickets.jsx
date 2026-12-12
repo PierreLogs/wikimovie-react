@@ -2,6 +2,8 @@ import productos from "../data/productos.js";
 import Cart from "../components/Cart.jsx";
 import {useState, useEffect} from "react";
 import Swal from "sweetalert2";
+import Conversor from "../components/Conversor.jsx";
+import "../styles/Tickets.css";
 
 function Tickets() {
     const [carrito, setCarrito] = useState(() => {
@@ -126,29 +128,46 @@ function Tickets() {
     return (
     <>
         <h2 className="titulo-pagina">Entradas y confitería</h2>
-        <p className="subtitulo-pagina">Elige tus entradas y combos, y revisa el total de tu compra.</p>
-        <ul>
-            {productos.map(producto => (
-                <li key={producto.id}>
-                    {producto.producto} - S/ {producto.precio.toFixed(2)}
-                    <button onClick={() => agregarProducto(producto)}>
-                        Agregar
-                    </button>
-                </li>
-            ))}
-        </ul>
-        <br/>
-        <hr/>
-        <br/>
-        <Cart
-            carrito={carrito}
-            total={total}
-            adicionarProducto={adicionarProducto}
-            disminuirProducto={disminuirProducto}
-            eliminarProducto={eliminarProducto}
-            vaciarCarrito={vaciarCarrito}
-            comprar={comprar}
-        />
+        <p className="subtitulo-pagina">
+            Elige tus entradas y combos, y revisa el total de tu compra.
+        </p>
+
+        <div className="Grid__menu">
+            <section className="ticket">
+                <h3>Productos disponibles</h3>
+
+                <ul className="menu__ticket">
+                    {productos.map(producto => (
+                        <li className="product" key={producto.id}>
+                            <div className="ticket__general__info">
+                                <div>
+                                    <strong>{producto.producto}</strong>
+                                    <p>S/ {producto.precio.toFixed(2)}</p>
+                                </div>
+                            </div>
+
+                            <button onClick={() => agregarProducto(producto)}>
+                                Agregar
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <Cart
+                carrito={carrito}
+                total={total}
+                adicionarProducto={adicionarProducto}
+                disminuirProducto={disminuirProducto}
+                eliminarProducto={eliminarProducto}
+                vaciarCarrito={vaciarCarrito}
+                comprar={comprar}
+            />
+
+            <div className="menu__prices">
+                <Conversor />
+            </div>
+        </div>
     </>
   );
 }
