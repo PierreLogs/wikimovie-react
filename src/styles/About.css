@@ -1,0 +1,211 @@
+
+/* ---------- Acerca de ---------- */
+
+.container__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.container__grid section {
+    padding: 20px;
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    background: var(--superficie);
+}
+
+.container__grid h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Proyecto */
+
+.proyecto {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.proyecto__content {
+    display: flex;
+    gap: 20px;
+}
+
+.proyecto__descripcion p {
+    line-height: 1.6;
+}
+
+/* Funcionalidades */
+
+.funcionalidades {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.funcionalidades__content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.content__box {
+    padding: 14px;
+    border: 1px solid var(--texto-suave);
+    border-radius: 8px;
+}
+
+.content__box h4 {
+    margin-top: 0;
+}
+
+.content__box p {
+    margin-bottom: 0;
+}
+
+/* Equipo */
+
+.equipo {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.equipo__cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.equipo__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.equipo__card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.equipo__card h4,
+.equipo__card p {
+    margin: 0;
+}
+
+/* Datos */
+
+.datos {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.datos p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Tecnologías */
+
+.tecnologias {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.tecnologias__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.tecnologias__box {
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--fondo);
+    &:nth-child(1){
+        background-color:hsl(13, 77%, 52%);
+    }
+    &:nth-child(2){
+        background-color:hsl(205, 79%, 40%);
+    }
+    &:nth-child(3){
+        background-color:hsl(53, 93%, 54%);
+        color:var(--fondo);
+    }
+    &:nth-child(4){
+        background-color:hsl(9, 86%, 57%);
+    }
+    &:nth-child(5){
+        background-color: var(--bloque);
+        color: var(--texto);
+    }
+}
+
+/* Créditos */
+
+.creditos {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.creditos p {
+    line-height: 1.5;
+}
+
+/* Sugerencias */
+
+.sugerencias {
+    grid-column: 2;
+    grid-row: 4;
+}
+
+.sugerencias a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--acento);
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .container__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .proyecto,
+    .funcionalidades,
+    .equipo,
+    .datos,
+    .tecnologias,
+    .creditos,
+    .sugerencias {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .funcionalidades__content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .funcionalidades__content {
+        grid-template-columns: 1fr;
+    }
+
+    .equipo__cards {
+        flex-direction: column;
+    }
+}
