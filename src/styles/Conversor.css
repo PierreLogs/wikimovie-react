@@ -1,0 +1,104 @@
+
+/* ---------- Conversor de monedas ---------- */
+
+.conversor__panel {
+    margin-top: 32px;
+    padding: 20px;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    background-color: var(--superficie);
+}
+
+.conversor__campo {
+    margin-top: 18px;
+}
+
+.conversor__campo label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.conversor__campo .campo {
+    max-width: 100%;
+}
+
+.btn__convertir {
+    width: 100%;
+    margin-top: 20px;
+    height: 44px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--acento);
+    color: var(--sobre-acento);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn__convertir:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.conversor__resultado {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px dashed var(--linea);
+    border-radius: 6px;
+    background-color: var(--bloque);
+    line-height: 1.7;
+}
+
+.conversor__resultado h3 {
+    margin: 8px 0;
+    color: var(--ok);
+    font-size: 26px;
+}
+
+.conversor__resultado small {
+    color: var(--texto-suave);
+}
+
+.conversor__error {
+    margin-top: 14px;
+    color: var(--error);
+    font-size: 14px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+    .conversor__panel {
+        padding: 16px;
+    }
+
+    .conversor__resultado h3 {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+    }
+}
+
+.btn__limpiar {
+    width: 100%;
+    margin-top: 10px;
+    height: 44px;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn__limpiar:hover {
+    background-color: var(--bloque);
+}
+
+.btn__limpiar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
