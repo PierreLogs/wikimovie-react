@@ -1,0 +1,133 @@
+/* Search.css · Estilos de la página Buscar películas (bloque B02).
+   Los colores salen de las variables de index.css, así cambian con el modo claro.
+   .panel, .campo y .etiqueta-campo son los mismos de Cartelera. */
+
+/* ---------- Buscador ---------- */
+#buscador {
+  margin-top: 24px;
+}
+
+/* Campo a la izquierda y botón a la derecha, alineados abajo */
+.fila-buscar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.campo-buscar {
+  flex: 1; /* el campo ocupa todo lo que deja el botón */
+}
+
+/* ---------- Resultados: 4 por fila ---------- */
+#resultados {
+  margin-top: 28px;
+}
+
+#grillaResultados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+/* Igual que Inicio: al ancho le quito los 3 espacios de 20 px y divido entre 4 */
+#grillaResultados .tarjeta-pelicula {
+  width: calc((100% - 60px) / 4);
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background-color: var(--superficie);
+}
+
+#grillaResultados .boton {
+  margin-top: 10px;
+}
+
+/* ---------- Ficha ---------- */
+#ficha {
+  margin-top: 28px;
+}
+
+/* Póster a la izquierda y datos a la derecha */
+.ficha-contenido {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+}
+
+.ficha-poster {
+  width: 200px;
+  height: 280px;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background-color: var(--imagen);
+}
+
+.ficha-datos {
+  flex: 1;
+}
+
+.ficha-titulo {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Cada dato: la etiqueta con ancho fijo y el valor al lado */
+.dato {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.dato b {
+  width: 110px;
+  flex: none; /* la etiqueta no se achica */
+}
+
+.dato span {
+  color: var(--texto-suave);
+}
+
+#botonAgregarLista {
+  margin-top: 10px;
+}
+
+.aviso-lista {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ok);
+}
+
+/* ---------- Responsive ---------- */
+/* Tablet: 2 tarjetas por fila */
+@media (max-width: 1000px) {
+  #grillaResultados .tarjeta-pelicula {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+/* Celular: campo y botón uno debajo del otro, 1 tarjeta por fila,
+   y en la ficha el póster arriba y los datos abajo */
+@media (max-width: 600px) {
+  .fila-buscar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #grillaResultados .tarjeta-pelicula {
+    width: 100%;
+  }
+
+  .ficha-contenido {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dato b {
+    width: 90px;
+  }
+}

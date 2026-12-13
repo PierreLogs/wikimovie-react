@@ -1,0 +1,237 @@
+/* Home.css · Estilos de la página Inicio (bloque B01).
+   Los colores salen de las variables de index.css, así cambian con el modo claro. */
+
+/* ---------- Carrusel (imagen de 320 px de alto) ---------- */
+#carrusel {
+  margin-top: 32px;
+}
+
+/* Fila: botón Anterior, imagen, botón Siguiente */
+#visor {
+  display: flex;
+  align-items: center; /* centra los botones a media altura de la imagen */
+  gap: 12px;
+  margin-top: 12px;
+}
+
+#imagenCarrusel {
+  flex: 1;           /* ocupa todo el espacio que dejan los botones */
+  min-width: 0;      /* permite que la imagen se achique si falta espacio */
+  height: 320px;
+  object-fit: cover; /* rellena el cuadro sin deformar la foto */
+  border: 1px solid var(--linea);
+  background-color: var(--imagen);
+}
+
+#botonAnterior {
+  width: 100px;
+}
+
+#botonSiguiente {
+  width: 109px;
+}
+
+/* Puntos debajo de la imagen */
+#puntos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.punto {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--acento);
+  border-radius: 50%; /* convierte el cuadrado en círculo */
+}
+
+.punto.activo {
+  background-color: var(--acento);
+}
+
+/* ---------- Reloj y cuenta regresiva, lado a lado ---------- */
+#zonaTarjetas {
+  display: flex;
+  gap: 28px;
+  margin-top: 28px;
+  align-items: flex-start; /* cada tarjeta conserva su propia altura */
+}
+
+.tarjeta {
+  flex: 1; /* las dos tarjetas se reparten el ancho por igual */
+  padding: 21px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background-color: var(--superficie);
+}
+
+#tarjetaReloj {
+  height: 173px;
+}
+
+#tarjetaCuenta {
+  height: 196px;
+}
+
+.subtitulo-tarjeta {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.hora {
+  margin-top: 12px;
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 63px;
+  color: var(--acento);
+}
+
+.nota {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.linea-estreno {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Las cuatro cajas: días, horas, minutos y segundos */
+.contador {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.caja-tiempo {
+  flex: 1; /* las cuatro cajas se reparten el ancho: 129 px cada una a 1280 */
+}
+
+.numero {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* centra el número dentro de la caja */
+  height: 64px;
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.etiqueta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* ---------- En cartelera hoy ---------- */
+/* Fila con el título a la izquierda y el botón a la derecha */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  margin-top: 28px;
+}
+
+/* Fila de tarjetas de película */
+#peliculas {
+  display: flex;
+  flex-wrap: wrap; /* si no caben, pasan a la siguiente fila */
+  gap: 20px;
+  margin-top: 14px;
+}
+
+/* 4 tarjetas por fila: al ancho total le quito los 3 espacios de 20 px
+   y lo divido entre 4. A 1280 px da 289 px por tarjeta. */
+.tarjeta-pelicula {
+  width: calc((100% - 60px) / 4);
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+  background-color: var(--imagen);
+}
+
+.titulo-pelicula {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.genero-pelicula {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* ===== Responsive de Inicio ===== */
+/* Va al final del archivo: si una regla choca con otra de arriba
+   y pesan lo mismo, gana la que está más abajo. */
+
+/* ---------- Tablet: pantallas de 1000 px o menos ---------- */
+@media (max-width: 1000px) {
+
+  /* Reloj arriba, cuenta regresiva abajo */
+  #zonaTarjetas {
+    flex-direction: column;
+    align-items: stretch; /* cada tarjeta ocupa todo el ancho */
+  }
+
+  /* La altura deja de ser fija: la tarjeta crece según su contenido */
+  #tarjetaReloj,
+  #tarjetaCuenta {
+    height: auto;
+  }
+
+  /* 2 películas por fila */
+  .tarjeta-pelicula {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+/* ---------- Celular: pantallas de 600 px o menos ---------- */
+@media (max-width: 600px) {
+
+  /* Carrusel: la imagen arriba y los dos botones debajo */
+  #visor {
+    flex-wrap: wrap;
+  }
+
+  #imagenCarrusel {
+    order: -1;        /* la imagen pasa primero */
+    flex: 1 1 100%;   /* y ocupa la fila completa */
+    height: 200px;
+  }
+
+  #botonAnterior,
+  #botonSiguiente {
+    flex: 1;
+  }
+
+  /* Reloj y cuenta regresiva con letra más chica */
+  .hora {
+    font-size: 44px;
+  }
+
+  .contador {
+    gap: 8px;
+  }
+
+  .numero {
+    height: 54px;
+    font-size: 26px;
+  }
+
+  .poster {
+    height: 200px;
+  }
+}
